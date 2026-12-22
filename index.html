@@ -1,126 +1,470 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<meta name="theme-color" content="#0f1014"/>
-<meta name="mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<title>Macros Rápidos</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181a20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2334d399' stroke-width='5' stroke-dasharray='88 32' stroke-linecap='round' transform='rotate(-90 32 32)'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='18' fill='%23f3f4f6'%3EM%3C/text%3E%3C/svg%3E"/>
-<style>
-:root{--bg:#0f1014;--card:#181a20;--ctrl:#22252d;--ctrl2:#2a2e38;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.15);--tx:#f3f4f6;--mu:#9ca3af;--dm:#6b7280;--em:#34d399;--em-bg:rgba(52,211,153,.13);--em-b:rgba(52,211,153,.4);--sk:#38bdf8;--sk-bg:rgba(56,189,248,.13);--am:#fbbf24;--am-bg:rgba(251,191,36,.13);--co:#fb7185;--co-bg:rgba(251,113,133,.13)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;line-height:1.35;font-variant-numeric:tabular-nums}
-body{display:flex;justify-content:center;padding:14px 12px 34px}
-.app{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
-.hdr{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
-.brand{display:flex;align-items:center;gap:10px}
-.dot{width:11px;height:11px;border-radius:99px;background:var(--em);box-shadow:0 0 12px rgba(52,211,153,.6);flex-shrink:0}
-.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.025em}
-.brand p{margin:1px 0 0;font-size:12px;color:var(--mu);font-weight:500}
-.ibtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--b);background:var(--card);color:var(--tx);font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.ibtn:active{transform:scale(.95);background:var(--ctrl)}
-.card{background:var(--card);border:1px solid var(--b);border-radius:22px;padding:14px}
-.sum{display:flex;flex-direction:column;gap:10px}
-.sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.sum-k strong{font-size:28px;font-weight:800;letter-spacing:-.03em}
-.sum-k span{font-size:13px;color:var(--mu);font-weight:600;margin-left:4px}
-.status{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--em-bg);color:var(--em);white-space:nowrap}
-.status.over{background:var(--am-bg);color:var(--am)}
-.bar{width:100%;height:8px;border-radius:99px;background:var(--ctrl);overflow:hidden}
-.fill{height:100%;width:0;border-radius:99px;background:var(--em);transition:width .25s ease}
-.fill.over{background:var(--am)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.spill{background:var(--ctrl);border:1px solid var(--b);border-radius:12px;padding:7px 9px}
-.spill label,.mbox span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dm);font-weight:700}
-.spill span{font-size:13px;font-weight:700}
-.em{color:var(--em)}.sk{color:var(--sk)}.am{color:var(--am)}.co{color:var(--co)}
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.fbtn{min-height:36px;border-radius:99px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;padding:0 4px}
-.fbtn.on{background:var(--em-bg);border-color:var(--em-b);color:var(--em)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.fi{min-height:58px;border-radius:15px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer}
-.fi .e{font-size:20px;line-height:1.1}
-.fi .n{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.fi.on{background:var(--em-bg);border-color:var(--em-b);color:var(--tx)}
-.fi:active,.step:active,.pbtn:active,.sbtn:active{transform:scale(.96)}
-.chdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.ctit{display:flex;align-items:center;gap:8px;min-width:0}
-.ctit .e{font-size:24px;line-height:1}
-.ctit h2{margin:0;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:99px;background:var(--ctrl);color:var(--mu);border:1px solid var(--b)}
-.modes{display:flex;flex-wrap:wrap;gap:5px;background:var(--bg);padding:4px;border-radius:14px;border:1px solid var(--b);margin-bottom:10px}
-.mbtn{flex:1 1 auto;min-height:36px;border:none;border-radius:10px;background:transparent;color:var(--mu);font-size:12px;font-weight:600;padding:4px 8px;cursor:pointer}
-.mbtn.on{background:var(--ctrl);color:var(--tx)}
-.note{font-size:11.5px;color:var(--mu);background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:10px;padding:7px 10px;margin:0 0 10px}
-.note:empty{display:none}
-.qrow{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-bottom:8px}
-.step{height:52px;border-radius:15px;border:1px solid var(--b);background:var(--ctrl);color:var(--tx);font-size:22px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.qbox{height:52px;border-radius:15px;border:1px solid var(--b2);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
-.qbox:focus-within{border-color:var(--em)}
-.qin{width:100%;max-width:110px;background:transparent;border:none;outline:none;color:var(--tx);font-size:23px;font-weight:800;text-align:right}
-.qun{font-size:13px;font-weight:600;color:var(--mu);min-width:34px}
-.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{flex:1 1 0;min-width:48px;min-height:36px;border-radius:11px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:12px;font-weight:600;cursor:pointer}
-.chip.on{background:var(--em-bg);border-color:var(--em-b);color:var(--tx)}
-.slbl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--dm);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.ogrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}
-.obtn{min-height:44px;padding:4px 2px;border-radius:11px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:10.5px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.obtn small{font-size:9.5px;color:var(--dm)}
-.obtn.on{background:var(--co-bg);border-color:rgba(251,113,133,.45);color:var(--tx)}
-.obtn.on small{color:var(--co)}
-.res{background:var(--bg);border:1px solid var(--b);border-radius:16px;padding:12px;margin-bottom:12px}
-.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
-.rmain strong{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--em)}
-.rmain span{font-size:14px;font-weight:700;color:var(--em);margin-left:3px}
-.rref{font-size:11.5px;color:var(--mu);text-align:right}
-.mbox{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:8px 9px}
-.mbox strong{font-size:15px;font-weight:800}
-.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
-.mlbtn{min-height:36px;border-radius:10px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:11.5px;font-weight:600;cursor:pointer}
-.mlbtn.on{background:var(--sk-bg);border-color:rgba(56,189,248,.45);color:var(--tx)}
-.pbtn{width:100%;min-height:50px;border:none;border-radius:15px;background:var(--em);color:#07130e;font-size:15px;font-weight:800;cursor:pointer}
-.pbtn:disabled{opacity:.45;cursor:not-allowed}
-.lhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.lhdr h2{margin:0;font-size:15px;font-weight:800}
-.lhdr span{font-size:12px;font-weight:700;color:var(--em)}
-.lgroups{display:flex;flex-direction:column;gap:10px}
-.mgtit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sk);margin:0 0 5px 2px;display:flex;justify-content:space-between}
-.li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ctrl);border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-bottom:5px}
-.li:last-child{margin-bottom:0}
-.lim{min-width:0}
-.lin{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lsub{font-size:11px;color:var(--mu)}
-.del{width:34px;height:34px;border:none;border-radius:10px;background:transparent;color:var(--dm);font-size:19px;cursor:pointer;flex-shrink:0}
-.del:active{background:var(--co-bg);color:var(--co)}
-.empty{font-size:12.5px;color:var(--dm);text-align:center;padding:14px 8px;background:var(--bg);border-radius:12px;border:1px dashed var(--b)}
-.lact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--b)}
-.sbtn{min-height:40px;border-radius:12px;border:1px solid var(--b);background:var(--ctrl);color:var(--tx);font-size:12.5px;font-weight:600;cursor:pointer}
-.sbtn.confirm{background:var(--co-bg);border-color:rgba(251,113,133,.5);color:var(--co)}
-.mbd{position:fixed;inset:0;background:rgba(8,9,12,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
-.mbd.open{display:flex}
-.modal{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--b2);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.mhdr{display:flex;align-items:center;justify-content:space-between}
-.mhdr h2{margin:0;font-size:17px;font-weight:800}
-.mbox2{background:var(--ctrl);border:1px solid var(--b);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.mbox2 h3{margin:0;font-size:13px;font-weight:700}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fld{display:flex;flex-direction:column;gap:4px}
-.fld label{font-size:11px;font-weight:600;color:var(--mu)}
-.fld input,.fld select{height:42px;border-radius:11px;border:1px solid var(--b2);background:var(--bg);color:var(--tx);padding:0 10px;font-size:14px;font-weight:600;outline:none;width:100%}
-.fld input:focus,.fld select:focus{border-color:var(--em)}
-.mact{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(18px);background:#262a34;color:var(--tx);border:1px solid var(--b2);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .22s ease;z-index:80;white-space:nowrap}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1014" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Macros Rápidos</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181a20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2334d399' stroke-width='5' stroke-dasharray='88 32' stroke-linecap='round' transform='rotate(-90 32 32)'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='18' fill='%23f3f4f6'%3EM%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0f1014;
+      --card: #181a20;
+      --ctrl: #22252d;
+      --ctrl2: #2a2e38;
+      --b: rgba(255, 255, 255, 0.08);
+      --b2: rgba(255, 255, 255, 0.15);
+      --tx: #f3f4f6;
+      --mu: #9ca3af;
+      --dm: #6b7280;
+      --em: #34d399;
+      --em-bg: rgba(52, 211, 153, 0.13);
+      --em-b: rgba(52, 211, 153, 0.40);
+      --sk: #38bdf8;
+      --sk-bg: rgba(56, 189, 248, 0.13);
+      --am: #fbbf24;
+      --am-bg: rgba(251, 191, 36, 0.13);
+      --co: #fb7185;
+      --co-bg: rgba(251, 113, 133, 0.13);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 14px 12px 34px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 99px;
+      background: var(--em);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
+      flex-shrink: 0;
+    }
+
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.025em; }
+    .brand p { margin: 1px 0 0; font-size: 12px; color: var(--mu); font-weight: 500; }
+
+    .ibtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--b);
+      background: var(--card);
+      color: var(--tx);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ibtn:active { transform: scale(0.95); background: var(--ctrl); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--b);
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    .sum { display: flex; flex-direction: column; gap: 10px; }
+    .sum-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .sum-k strong { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .sum-k span { font-size: 13px; color: var(--mu); font-weight: 600; margin-left: 4px; }
+
+    .status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--em-bg);
+      color: var(--em);
+      white-space: nowrap;
+    }
+    .status.over { background: var(--am-bg); color: var(--am); }
+
+    .bar { width: 100%; height: 8px; border-radius: 99px; background: var(--ctrl); overflow: hidden; }
+    .fill { height: 100%; width: 0%; border-radius: 99px; background: var(--em); transition: width 0.25s ease; }
+    .fill.over { background: var(--am); }
+
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .spill { background: var(--ctrl); border: 1px solid var(--b); border-radius: 12px; padding: 7px 9px; }
+    .spill label, .mbox span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--dm);
+      font-weight: 700;
+    }
+    .spill span { font-size: 13px; font-weight: 700; }
+
+    .em { color: var(--em); }
+    .sk { color: var(--sk); }
+    .am { color: var(--am); }
+    .co { color: var(--co); }
+
+    .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .fbtn {
+      min-height: 36px;
+      border-radius: 99px;
+      border: 1px solid var(--b);
+      background: var(--ctrl);
+      color: var(--mu);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .fbtn.on { background: var(--em-bg); border-color: var(--em-b); color: var(--em); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .fi {
+      min-height: 58px;
+      border-radius: 15px;
+      border: 1px solid var(--b);
+      background: var(--ctrl);
+      color: var(--mu);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+    .fi .e { font-size: 20px; line-height: 1.1; }
+    .fi .n {
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .fi.on { background: var(--em-bg); border-color: var(--em-b); color: var(--tx); }
+    .fi:active, .step:active, .pbtn:active, .sbtn:active { transform: scale(0.96); }
+
+    .chdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .ctit { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .ctit .e { font-size: 24px; line-height: 1; }
+    .ctit h2 { margin: 0; font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: var(--ctrl);
+      color: var(--mu);
+      border: 1px solid var(--b);
+      flex-shrink: 0;
+    }
+
+    .modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--b);
+      margin-bottom: 10px;
+    }
+    .mbtn {
+      flex: 1 1 auto;
+      min-height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--mu);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .mbtn.on { background: var(--ctrl); color: var(--tx); }
+
+    .note {
+      font-size: 11.5px;
+      color: var(--mu);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--b);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin: 0 0 10px;
+    }
+    .note:empty { display: none; }
+
+    .qrow { display: grid; grid-template-columns: 52px 1fr 52px; gap: 8px; margin-bottom: 8px; }
+    .step {
+      height: 52px;
+      border-radius: 15px;
+      border: 1px solid var(--b);
+      background: var(--ctrl);
+      color: var(--tx);
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qbox {
+      height: 52px;
+      border-radius: 15px;
+      border: 1px solid var(--b2);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 12px;
+    }
+    .qbox:focus-within { border-color: var(--em); }
+    .qin {
+      width: 100%;
+      max-width: 110px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--tx);
+      font-size: 23px;
+      font-weight: 800;
+      text-align: right;
+    }
+    .qun { font-size: 13px; font-weight: 600; color: var(--mu); min-width: 34px; }
+
+    .pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      flex: 1 1 0;
+      min-width: 48px;
+      min-height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--b);
+      background: var(--ctrl);
+      color: var(--mu);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.on { background: var(--em-bg); border-color: var(--em-b); color: var(--tx); }
+
+    .slbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dm);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .ogrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 12px; }
+    .obtn {
+      min-height: 44px;
+      padding: 4px 2px;
+      border-radius: 11px;
+      border: 1px solid var(--b);
+      background: var(--ctrl);
+      color: var(--mu);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+    .obtn small { font-size: 9.5px; color: var(--dm); }
+    .obtn.on { background: var(--co-bg); border-color: rgba(251, 113, 133, 0.45); color: var(--tx); }
+    .obtn.on small { color: var(--co); }
+
+    .res { background: var(--bg); border: 1px solid var(--b); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .rtop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .rmain strong { font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--em); }
+    .rmain span { font-size: 14px; font-weight: 700; color: var(--em); margin-left: 3px; }
+    .rref { font-size: 11.5px; color: var(--mu); text-align: right; }
+    .mbox { background: var(--card); border: 1px solid var(--b); border-radius: 12px; padding: 8px 9px; }
+    .mbox strong { font-size: 15px; font-weight: 800; }
+
+    .mrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+    .mlbtn {
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--b);
+      background: var(--ctrl);
+      color: var(--mu);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mlbtn.on { background: var(--sk-bg); border-color: rgba(56, 189, 248, 0.45); color: var(--tx); }
+
+    .pbtn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 15px;
+      background: var(--em);
+      color: #07130e;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .lhdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .lhdr h2 { margin: 0; font-size: 15px; font-weight: 800; }
+    .lhdr span { font-size: 12px; font-weight: 700; color: var(--em); }
+    .lgroups { display: flex; flex-direction: column; gap: 10px; }
+    .mgtit {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sk);
+      margin: 0 0 5px 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ctrl);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 5px;
+    }
+    .li:last-child { margin-bottom: 0; }
+    .lim { min-width: 0; }
+    .lin { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lsub { font-size: 11px; color: var(--mu); }
+    .del { width: 34px; height: 34px; border: none; border-radius: 10px; background: transparent; color: var(--dm); font-size: 19px; cursor: pointer; flex-shrink: 0; }
+    .del:active { background: var(--co-bg); color: var(--co); }
+    .empty { font-size: 12.5px; color: var(--dm); text-align: center; padding: 14px 8px; background: var(--bg); border-radius: 12px; border: 1px dashed var(--b); }
+    .lact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--b); }
+    .sbtn { min-height: 40px; border-radius: 12px; border: 1px solid var(--b); background: var(--ctrl); color: var(--tx); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .sbtn.confirm { background: var(--co-bg); border-color: rgba(251, 113, 133, 0.5); color: var(--co); }
+
+    .mbd {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 9, 12, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .mbd.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--b2);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mhdr { display: flex; align-items: center; justify-content: space-between; }
+    .mhdr h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .mbox2 { background: var(--ctrl); border: 1px solid var(--b); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .mbox2 h3 { margin: 0; font-size: 13px; font-weight: 700; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fld { display: flex; flex-direction: column; gap: 4px; }
+    .fld label { font-size: 11px; font-weight: 600; color: var(--mu); }
+    .fld input, .fld select {
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--b2);
+      background: var(--bg);
+      color: var(--tx);
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      width: 100%;
+    }
+    .fld input:focus, .fld select:focus { border-color: var(--em); }
+    .mact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #262a34;
+      color: var(--tx);
+      border: 1px solid var(--b2);
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
 <div class="app">
   <header class="hdr">
-    <div class="brand"><div class="dot"></div><div><h1>Macros Rápidos</h1><p>14 alimentos · Calibrado a casa</p></div></div>
-    <button class="ibtn" id="openCfg" aria-label="Configuración">⚙️</button>
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>Macros Rápidos</h1>
+        <p>14 alimentos · Calibrado a casa</p>
+      </div>
+    </div>
+    <button class="ibtn" id="openCfg" type="button" aria-label="Configuración">&#9881;</button>
   </header>
 
   <section class="card sum">
@@ -143,15 +487,15 @@ body{display:flex;justify-content:center;padding:14px 12px 34px}
 
   <section class="card">
     <div class="chdr">
-      <div class="ctit"><span class="e" id="ce">🥔</span><h2 id="cn">Papa</h2></div>
+      <div class="ctit"><span class="e" id="ce">&#129364;</span><h2 id="cn">Papa</h2></div>
       <span class="badge" id="cc">Básicos</span>
     </div>
     <div class="modes" id="modes"></div>
     <p class="note" id="note"></p>
     <div class="qrow">
-      <button class="step" id="qMinus">−</button>
-      <div class="qbox"><input class="qin" id="qin" type="text" inputmode="decimal" value="200"/><span class="qun" id="qun">g</span></div>
-      <button class="step" id="qPlus">+</button>
+      <button class="step" id="qMinus" type="button">&minus;</button>
+      <div class="qbox"><input class="qin" id="qin" type="text" inputmode="decimal" value="200" /><span class="qun" id="qun">g</span></div>
+      <button class="step" id="qPlus" type="button">+</button>
     </div>
     <div class="pre" id="pre"></div>
     <div class="slbl"><span>Aceite / grasa al cocinar</span><span id="oilNote">Sin extra</span></div>
@@ -168,106 +512,556 @@ body{display:flex;justify-content:center;padding:14px 12px 34px}
       </div>
     </div>
     <div class="mrow" id="mrow"></div>
-    <button class="pbtn" id="addBtn">+ Agregar a hoy</button>
+    <button class="pbtn" id="addBtn" type="button">+ Agregar a hoy</button>
   </section>
 
   <section class="card">
     <div class="lhdr"><h2>Registro de hoy</h2><span id="lcnt">0 ítems</span></div>
     <div class="lgroups" id="lgroups"></div>
     <div class="lact">
-      <button class="sbtn" id="copyBtn">Copiar resumen</button>
-      <button class="sbtn" id="clearBtn">Limpiar día</button>
+      <button class="sbtn" id="copyBtn" type="button">Copiar resumen</button>
+      <button class="sbtn" id="clearBtn" type="button">Limpiar día</button>
     </div>
   </section>
 </div>
 
 <div class="mbd" id="mbd">
   <div class="modal">
-    <div class="mhdr"><h2>Metas y calibración</h2><button class="ibtn" id="closeCfg">✕</button></div>
+    <div class="mhdr"><h2>Metas y calibración</h2><button class="ibtn" id="closeCfg" type="button">&times;</button></div>
     <div class="mbox2">
       <h3>Meta diaria</h3>
       <div class="g2">
-        <div class="fld"><label>Calorías (kcal)</label><input id="cfgK" type="number" inputmode="numeric"/></div>
-        <div class="fld"><label>Proteína (g)</label><input id="cfgP" type="number" inputmode="numeric"/></div>
+        <div class="fld"><label for="cfgK">Calorías (kcal)</label><input id="cfgK" type="number" inputmode="numeric" /></div>
+        <div class="fld"><label for="cfgP">Proteína (g)</label><input id="cfgP" type="number" inputmode="numeric" /></div>
       </div>
     </div>
     <div class="mbox2">
       <h3>Calibrar alimento</h3>
-      <div class="fld"><label>Alimento y modo</label><select id="cfgSel"></select></div>
+      <div class="fld"><label for="cfgSel">Alimento y modo</label><select id="cfgSel"></select></div>
       <div class="g2">
-        <div class="fld"><label id="lblK">kcal</label><input id="cfk" type="text" inputmode="decimal"/></div>
-        <div class="fld"><label>Proteína (g)</label><input id="cfp" type="text" inputmode="decimal"/></div>
-        <div class="fld"><label>Carbos (g)</label><input id="cfc" type="text" inputmode="decimal"/></div>
-        <div class="fld"><label>Grasa (g)</label><input id="cff" type="text" inputmode="decimal"/></div>
+        <div class="fld"><label for="cfk" id="lblK">kcal</label><input id="cfk" type="text" inputmode="decimal" /></div>
+        <div class="fld"><label for="cfp">Proteína (g)</label><input id="cfp" type="text" inputmode="decimal" /></div>
+        <div class="fld"><label for="cfc">Carbos (g)</label><input id="cfc" type="text" inputmode="decimal" /></div>
+        <div class="fld"><label for="cff">Grasa (g)</label><input id="cff" type="text" inputmode="decimal" /></div>
       </div>
-      <button class="sbtn" id="cfgRst">Restablecer este alimento</button>
+      <button class="sbtn" id="cfgRst" type="button">Restablecer este alimento</button>
     </div>
     <div class="mact">
-      <button class="sbtn" id="cfgCan">Cancelar</button>
-      <button class="pbtn" id="cfgSave">Guardar</button>
+      <button class="sbtn" id="cfgCan" type="button">Cancelar</button>
+      <button class="pbtn" id="cfgSave" type="button">Guardar</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="macros_rapidos_v2";
-const CATS=[{id:"todos",l:"Todos"},{id:"basicos",l:"Básicos"},{id:"proteinas",l:"Proteínas"},{id:"acomp",l:"Acompañ."}];
-const CAT_NAME={basicos:"Básicos",proteinas:"Proteínas",acomp:"Acompañ."};
-const MEALS=["Desayuno","Almuerzo","Snack","Cena"];
-const OILS=[
-  {id:"0",l:"Nada",s:"+0",k:0,f:0},
-  {id:"sp",l:"Spray",s:"+15",k:15,f:1.7},
-  {id:"hc",l:"½ cdita",s:"+22",k:22,f:2.5},
-  {id:"1c",l:"1 cdita",s:"+45",k:45,f:5},
-  {id:"1g",l:"1 cda",s:"+110",k:110,f:12.2}
-];
-const FOODS=[
-  {id:"papa",n:"Papa",e:"🥔",c:"basicos",m:[
-    {id:"cruda",l:"Cruda pelada",u:"g",st:25,d:200,per:100,pr:[100,150,250,424],note:"Pélala y lávala antes de pesar. Si la haces en air fryer o hervida sin aceite, las calorías no cambian.",k:77,p:2,c:17.5,f:.1},
-    {id:"cocida",l:"Cocida / hervida",u:"g",st:25,d:200,per:100,pr:[100,150,200,300],note:"Ya hervida sin cáscara y sin aceite.",k:86,p:1.9,c:20,f:.1}
-  ]},
-  {id:"arroz",n:"Arroz",e:"🍚",c:"basicos",m:[
-    {id:"cocido",l:"Cocido",u:"g",st:25,d:200,per:100,pr:[100,150,200,250],note:"Arroz blanco ya cocido.",k:130,p:2.7,c:28,f:.3},
-    {id:"crudo",l:"Crudo",u:"g",st:10,d:70,per:100,pr:[50,70,80,100],note:"Pesado en seco antes de cocinar.",k:360,p:7,c:79,f:.6}
-  ]},
-  {id:"huevo",n:"Huevo",e:"🥚",c:"basicos",m:[
-    {id:"und",l:"Unidades",u:"und",st:1,d:3,per:1,pr:[1,2,3,4],note:"Huevo entero mediano (~50 g sin cáscara).",k:72,p:6.3,c:.4,f:4.8},
-    {id:"g",l:"Gramos",u:"g",st:10,d:150,per:100,pr:[50,100,150,200],note:"Huevo entero batido o pesado sin cáscara.",k:143,p:12.6,c:.7,f:9.5}
-  ]},
-  {id:"avena",n:"Avena",e:"🥣",c:"basicos",m:[
-    {id:"g",l:"Gramos",u:"g",st:5,d:40,per:100,pr:[30,40,50,60],note:"Hojuelas crudas en seco.",k:375,p:13,c:66,f:6.5},
-    {id:"cda",l:"Cucharadas",u:"cda",st:1,d:4,per:1,pr:[2,3,4,5],note:"1 cucharada sopera rasa ≈ 10 g.",k:38,p:1.3,c:6.6,f:.7}
-  ]},
-  {id:"pollo",n:"Pollo",e:"🍗",c:"proteinas",m:[
-    {id:"crudo",l:"Pechuga cruda",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Sin piel ni hueso.",k:120,p:22.5,c:0,f:2.6},
-    {id:"cocido",l:"Cocido",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Pechuga ya cocida sin aceite añadido.",k:165,p:31,c:0,f:3.6}
-  ]},
-  {id:"cerdo",n:"Cerdo",e:"🥩",c:"proteinas",m:[
-    {id:"crudo",l:"Lomo crudo",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Corte magro (lomo o centro de pierna).",k:143,p:21,c:0,f:6},
-    {id:"cocido",l:"Cocido",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Magro ya cocido sin aceite.",k:195,p:29,c:0,f:8}
-  ]},
-  {id:"res",n:"Res",e:"🍖",c:"proteinas",m:[
-    {id:"cruda",l:"Magra cruda",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Corte magro (posta, bola o lomo).",k:145,p:21,c:0,f:6.5},
-    {id:"cocida",l:"Cocida",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Carne magra ya cocida.",k:200,p:28,c:0,f:9}
-  ]},
-  {id:"queso",n:"Queso",e:"🧀",c:"proteinas",m:[
-    {id:"g",l:"Campesino (g)",u:"g",st:10,d:40,per:100,pr:[30,40,50,60],note:"Queso campesino fresco.",k:260,p:18,c:2.5,f:20},
-    {id:"porc",l:"Porción (30 g)",u:"porc",st:1,d:1,per:1,pr:[1,2,3],note:"1 tajada o porción mediana ≈ 30 g.",k:78,p:5.4,c:.8,f:6}
-  ]},
-  {id:"yogur",n:"Yogur",e:"🥛",c:"proteinas",m:[
-    {id:"griego",l:"Griego (g)",u:"g",st:25,d:150,per:100,pr:[100,150,170,200],note:"Natural sin azúcar añadido.",k:95,p:9,c:4,f:5},
-    {id:"normal",l:"Entero (g)",u:"g",st:25,d:150,per:100,pr:[100,150,200,250],note:"Yogur natural sin dulce.",k:65,p:3.5,c:5,f:3.3}
-  ]},
-  {id:"ensalada",n:"Ensalada",e:"🥗",c:"acomp",m:[
-    {id:"lg",l:"Lechuga (g)",u:"g",st:25,d:120,per:100,pr:[80,100,150,200],note:"Lechuga, cebolla y zanahoria (sin aderezo).",k:24,p:1.2,c:4.8,f:.2},
-    {id:"lp",l:"Lechuga (plato)",u:"plato",st:.5,d:1,per:1,pr:[.5,1,1.5,2],note:"1 plato ≈ 150 g de lechuga, cebolla y zanahoria.",k:36,p:1.8,c:7.2,f:.3},
-    {id:"rg",l:"Repollo (g)",u:"g",st:25,d:120,per:100,pr:[80,100,150,200],note:"Repollo, tomate, zanahoria y cebolla (sin aderezo).",k:26,p:1.3,c:5.6,f:.2},
-    {id:"rp",l:"Repollo (plato)",u:"plato",st:.5,d:1,per:1,pr:[.5,1,1.5,2],note:"1 plato ≈ 150 g de repollo, tomate, zanahoria y cebolla.",k:39,p:2,c:8.4,f:.3}
-  ]},
-  {id:"granos",n:"Granos",e:"🫘",c:"acomp",m:[
-    {id:"coc",l:"Cocidos",u:"g",st:25,d:150,per:100,pr:[100,150,200,250],note:"Lentejas o frijoles ya cocidos.",k:120,p:8.5,c:21,f:.5},
-    {id:"cru",l:"Crudos",u:"g",st:10,d:50,per:100,pr:[40,50,60,80],note:"En seco antes de remojar o cocinar.",k:340,p:23,c:60,f:1.2}
-  ]},
-  {id:"leche",n:"Leche",e:"🥤",c:"acomp",m:[
-    {id:"ml",l:"Semidesc. (ml)",u:"ml",st:50,d:200,per:100,pr:[100,150,200,250],note:"Leche s
+(function () {
+  var KEY = "macros_rapidos_v2";
+  var CATS = [
+    { id: "todos", l: "Todos" },
+    { id: "basicos", l: "Básicos" },
+    { id: "proteinas", l: "Proteínas" },
+    { id: "acomp", l: "Acompañ." }
+  ];
+  var CAT_NAME = { basicos: "Básicos", proteinas: "Proteínas", acomp: "Acompañ." };
+  var MEALS = ["Desayuno", "Almuerzo", "Snack", "Cena"];
+  var OILS = [
+    { id: "0", l: "Nada", s: "+0", k: 0, f: 0 },
+    { id: "sp", l: "Spray", s: "+15", k: 15, f: 1.7 },
+    { id: "hc", l: "½ cdita", s: "+22", k: 22, f: 2.5 },
+    { id: "1c", l: "1 cdita", s: "+45", k: 45, f: 5 },
+    { id: "1g", l: "1 cda", s: "+110", k: 110, f: 12.2 }
+  ];
+  var FOODS = [
+    { id: "papa", n: "Papa", e: "🥔", c: "basicos", m: [
+      { id: "cruda", l: "Cruda pelada", u: "g", st: 25, d: 200, per: 100, pr: [100, 150, 250, 424], note: "Pélala y lávala antes de pesar. Si la haces en air fryer o hervida sin aceite, las calorías no cambian.", k: 77, p: 2, c: 17.5, f: 0.1 },
+      { id: "cocida", l: "Cocida / hervida", u: "g", st: 25, d: 200, per: 100, pr: [100, 150, 200, 300], note: "Ya hervida sin cáscara y sin aceite.", k: 86, p: 1.9, c: 20, f: 0.1 }
+    ]},
+    { id: "arroz", n: "Arroz", e: "🍚", c: "basicos", m: [
+      { id: "cocido", l: "Cocido", u: "g", st: 25, d: 200, per: 100, pr: [100, 150, 200, 250], note: "Arroz blanco ya cocido.", k: 130, p: 2.7, c: 28, f: 0.3 },
+      { id: "crudo", l: "Crudo", u: "g", st: 10, d: 70, per: 100, pr: [50, 70, 80, 100], note: "Pesado en seco antes de cocinar.", k: 360, p: 7, c: 79, f: 0.6 }
+    ]},
+    { id: "huevo", n: "Huevo", e: "🥚", c: "basicos", m: [
+      { id: "und", l: "Unidades", u: "und", st: 1, d: 3, per: 1, pr: [1, 2, 3, 4], note: "Huevo entero mediano (~50 g sin cáscara).", k: 72, p: 6.3, c: 0.4, f: 4.8 },
+      { id: "g", l: "Gramos", u: "g", st: 10, d: 150, per: 100, pr: [50, 100, 150, 200], note: "Huevo entero batido o pesado sin cáscara.", k: 143, p: 12.6, c: 0.7, f: 9.5 }
+    ]},
+    { id: "avena", n: "Avena", e: "🥣", c: "basicos", m: [
+      { id: "g", l: "Gramos", u: "g", st: 5, d: 40, per: 100, pr: [30, 40, 50, 60], note: "Hojuelas crudas en seco.", k: 375, p: 13, c: 66, f: 6.5 },
+      { id: "cda", l: "Cucharadas", u: "cda", st: 1, d: 4, per: 1, pr: [2, 3, 4, 5], note: "1 cucharada sopera rasa ≈ 10 g.", k: 38, p: 1.3, c: 6.6, f: 0.7 }
+    ]},
+    { id: "pollo", n: "Pollo", e: "🍗", c: "proteinas", m: [
+      { id: "crudo", l: "Pechuga cruda", u: "g", st: 25, d: 150, per: 100, pr: [100, 120, 150, 200], note: "Sin piel ni hueso.", k: 120, p: 22.5, c: 0, f: 2.6 },
+      { id: "cocido", l: "Cocido", u: "g", st: 25, d: 150, per: 100, pr: [100, 120, 150, 200], note: "Pechuga ya cocida sin aceite añadido.", k: 165, p: 31, c: 0, f: 3.6 }
+    ]},
+    { id: "cerdo", n: "Cerdo", e: "🥩", c: "proteinas", m: [
+      { id: "crudo", l: "Lomo crudo", u: "g", st: 25, d: 150, per: 100, pr: [100, 120, 150, 200], note: "Corte magro (lomo o centro de pierna).", k: 143, p: 21, c: 0, f: 6 },
+      { id: "cocido", l: "Cocido", u: "g", st: 25, d: 150, per: 100, pr: [100, 120, 150, 200], note: "Magro ya cocido sin aceite.", k: 195, p: 29, c: 0, f: 8 }
+    ]},
+    { id: "res", n: "Res", e: "🍖", c: "proteinas", m: [
+      { id: "cruda", l: "Magra cruda", u: "g", st: 25, d: 150, per: 100, pr: [100, 120, 150, 200], note: "Corte magro (posta, bola o lomo).", k: 145, p: 21, c: 0, f: 6.5 },
+      { id: "cocida", l: "Cocida", u: "g", st: 25, d: 150, per: 100, pr: [100, 120, 150, 200], note: "Carne magra ya cocida.", k: 200, p: 28, c: 0, f: 9 }
+    ]},
+    { id: "queso", n: "Queso", e: "🧀", c: "proteinas", m: [
+      { id: "g", l: "Campesino (g)", u: "g", st: 10, d: 40, per: 100, pr: [30, 40, 50, 60], note: "Queso campesino fresco.", k: 260, p: 18, c: 2.5, f: 20 },
+      { id: "porc", l: "Porción (30 g)", u: "porc", st: 1, d: 1, per: 1, pr: [1, 2, 3], note: "1 tajada o porción mediana ≈ 30 g.", k: 78, p: 5.4, c: 0.8, f: 6 }
+    ]},
+    { id: "yogur", n: "Yogur", e: "🥛", c: "proteinas", m: [
+      { id: "griego", l: "Griego (g)", u: "g", st: 25, d: 150, per: 100, pr: [100, 150, 170, 200], note: "Natural sin azúcar añadido.", k: 95, p: 9, c: 4, f: 5 },
+      { id: "normal", l: "Entero (g)", u: "g", st: 25, d: 150, per: 100, pr: [100, 150, 200, 250], note: "Yogur natural sin dulce.", k: 65, p: 3.5, c: 5, f: 3.3 }
+    ]},
+    { id: "ensalada", n: "Ensalada", e: "🥗", c: "acomp", m: [
+      { id: "lg", l: "Lechuga (g)", u: "g", st: 25, d: 120, per: 100, pr: [80, 100, 150, 200], note: "Lechuga, cebolla y zanahoria (sin aderezo).", k: 24, p: 1.2, c: 4.8, f: 0.2 },
+      { id: "lp", l: "Lechuga (plato)", u: "plato", st: 0.5, d: 1, per: 1, pr: [0.5, 1, 1.5, 2], note: "1 plato ≈ 150 g de lechuga, cebolla y zanahoria.", k: 36, p: 1.8, c: 7.2, f: 0.3 },
+      { id: "rg", l: "Repollo (g)", u: "g", st: 25, d: 120, per: 100, pr: [80, 100, 150, 200], note: "Repollo, tomate, zanahoria y cebolla (sin aderezo).", k: 26, p: 1.3, c: 5.6, f: 0.2 },
+      { id: "rp", l: "Repollo (plato)", u: "plato", st: 0.5, d: 1, per: 1, pr: [0.5, 1, 1.5, 2], note: "1 plato ≈ 150 g de repollo, tomate, zanahoria y cebolla.", k: 39, p: 2, c: 8.4, f: 0.3 }
+    ]},
+    { id: "granos", n: "Granos", e: "🫘", c: "acomp", m: [
+      { id: "coc", l: "Cocidos", u: "g", st: 25, d: 150, per: 100, pr: [100, 150, 200, 250], note: "Lentejas o frijoles ya cocidos.", k: 120, p: 8.5, c: 21, f: 0.5 },
+      { id: "cru", l: "Crudos", u: "g", st: 10, d: 50, per: 100, pr: [40, 50, 60, 80], note: "En seco antes de remojar o cocinar.", k: 340, p: 23, c: 60, f: 1.2 }
+    ]},
+    { id: "leche", n: "Leche", e: "🥤", c: "acomp", m: [
+      { id: "ml", l: "Semidesc. (ml)", u: "ml", st: 50, d: 200, per: 100, pr: [100, 150, 200, 250], note: "Leche semidescremada.", k: 48, p: 3.3, c: 4.9, f: 1.6 },
+      { id: "vaso", l: "Vaso (200 ml)", u: "vaso", st: 0.5, d: 1, per: 1, pr: [0.5, 1, 1.5, 2], note: "1 vaso estándar = 200 ml.", k: 96, p: 6.6, c: 9.8, f: 3.2 }
+    ]},
+    { id: "banano", n: "Banano", e: "🍌", c: "acomp", m: [
+      { id: "und", l: "Unidades", u: "und", st: 0.5, d: 1, per: 1, pr: [0.5, 1, 1.5, 2], note: "1 banano mediano ≈ 120 g pelado.", k: 107, p: 1.3, c: 27.6, f: 0.4 },
+      { id: "g", l: "Gramos pelado", u: "g", st: 20, d: 120, per: 100, pr: [80, 100, 120, 150], note: "Solo la pulpa sin cáscara.", k: 89, p: 1.1, c: 23, f: 0.3 }
+    ]},
+    { id: "arepa", n: "Arepa", e: "🫓", c: "acomp", m: [
+      { id: "und", l: "Unidades", u: "und", st: 0.5, d: 1, per: 1, pr: [0.5, 1, 2], note: "1 arepa de maíz blanca sencilla ≈ 90 g.", k: 180, p: 3.5, c: 38, f: 1.5 },
+      { id: "g", l: "Gramos", u: "g", st: 15, d: 90, per: 100, pr: [60, 90, 110, 130], note: "Arepa de maíz sin relleno ni mantequilla.", k: 200, p: 4, c: 42, f: 1.7 }
+    ]}
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function fmtK(n) { return Math.round(n).toLocaleString("es-CO"); }
+  function fmtG(n) { return (Math.round(n * 10) / 10).toString().replace(".", ","); }
+  function pNum(v) {
+    var n = parseFloat(String(v).replace(",", "."));
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  var db = { goals: { kcal: 1800, p: 115 }, ov: {}, logs: {} };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        var gk = parsed.goals && Number(parsed.goals.kcal);
+        var gp = parsed.goals && Number(parsed.goals.p);
+        db = {
+          goals: { kcal: gk > 0 ? gk : 1800, p: gp > 0 ? gp : 115 },
+          ov: parsed.ov && typeof parsed.ov === "object" ? parsed.ov : {},
+          logs: parsed.logs && typeof parsed.logs === "object" ? parsed.logs : {}
+        };
+      }
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+  }
+
+  var hr = new Date().getHours();
+  var st = {
+    cat: "todos",
+    fid: "papa",
+    mid: "cruda",
+    qty: 200,
+    oil: 0,
+    meal: hr < 11 ? 0 : hr < 16 ? 1 : hr < 19 ? 2 : 3,
+    clr: false,
+    clrT: null
+  };
+
+  function getFood(id) {
+    for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i];
+    return FOODS[0];
+  }
+  function getMode(f, mid) {
+    for (var i = 0; i < f.m.length; i++) if (f.m[i].id === mid) return f.m[i];
+    return f.m[0];
+  }
+  function getVals(f, m) {
+    var o = db.ov[f.id + ":" + m.id];
+    return o ? { k: Number(o.k) || 0, p: Number(o.p) || 0, c: Number(o.c) || 0, f: Number(o.f) || 0 } : { k: m.k, p: m.p, c: m.c, f: m.f };
+  }
+  function calcNow() {
+    var f = getFood(st.fid);
+    var m = getMode(f, st.mid);
+    var v = getVals(f, m);
+    var o = OILS[st.oil] || OILS[0];
+    var fac = st.qty / m.per;
+    return { f: f, m: m, v: v, o: o, k: v.k * fac + o.k, p: v.p * fac, c: v.c * fac, fat: v.f * fac + o.f };
+  }
+  function getToday() {
+    var list = db.logs[todayKey()];
+    return Array.isArray(list) ? list : [];
+  }
+
+  var tTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  function renderSummary() {
+    var items = getToday();
+    var tk = 0, tp = 0, tc = 0, tf = 0;
+    for (var i = 0; i < items.length; i++) {
+      tk += items[i].k;
+      tp += items[i].p;
+      tc += items[i].c;
+      tf += items[i].f;
+    }
+    var gk = db.goals.kcal || 1800;
+    var gp = db.goals.p || 115;
+    var diff = Math.round(gk - tk);
+    var over = diff < 0;
+    $("sumKcal").textContent = fmtK(tk);
+    $("sumGoal").textContent = "/ " + fmtK(gk) + " kcal";
+    var ss = $("sumStatus");
+    ss.textContent = over ? "+" + fmtK(Math.abs(diff)) + " kcal extra" : "Te quedan " + fmtK(diff) + " kcal";
+    ss.classList.toggle("over", over);
+    var bar = $("sumBar");
+    bar.style.width = Math.min(100, gk > 0 ? (tk / gk) * 100 : 0) + "%";
+    bar.classList.toggle("over", over);
+    $("sumP").textContent = fmtG(tp) + " / " + fmtK(gp) + " g";
+    $("sumC").textContent = fmtG(tc) + " g";
+    $("sumF").textContent = fmtG(tf) + " g";
+  }
+
+  function renderFilters() {
+    var out = "";
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      out += '<button type="button" class="fbtn' + (st.cat === c.id ? " on" : "") + '" data-cat="' + c.id + '">' + c.l + "</button>";
+    }
+    $("filters").innerHTML = out;
+  }
+
+  function renderGrid() {
+    var out = "";
+    for (var i = 0; i < FOODS.length; i++) {
+      var x = FOODS[i];
+      if (st.cat !== "todos" && x.c !== st.cat) continue;
+      out += '<button type="button" class="fi' + (st.fid === x.id ? " on" : "") + '" data-fid="' + x.id + '"><span class="e">' + x.e + '</span><span class="n">' + x.n + "</span></button>";
+    }
+    $("grid").innerHTML = out;
+  }
+
+  function renderCalc() {
+    var r = calcNow();
+    var f = r.f, m = r.m, v = r.v, o = r.o;
+    $("ce").textContent = f.e;
+    $("cn").textContent = f.n;
+    $("cc").textContent = CAT_NAME[f.c];
+    var mo = "";
+    for (var i = 0; i < f.m.length; i++) {
+      var xm = f.m[i];
+      mo += '<button type="button" class="mbtn' + (m.id === xm.id ? " on" : "") + '" data-mid="' + xm.id + '">' + xm.l + "</button>";
+    }
+    $("modes").innerHTML = mo;
+    $("note").textContent = m.note || "";
+    $("qun").textContent = m.u;
+    if (document.activeElement !== $("qin")) $("qin").value = String(st.qty).replace(".", ",");
+    var po = "";
+    for (var j = 0; j < m.pr.length; j++) {
+      var pq = m.pr[j];
+      po += '<button type="button" class="chip' + (Math.abs(st.qty - pq) < 0.001 ? " on" : "") + '" data-q="' + pq + '">' + String(pq).replace(".", ",") + "</button>";
+    }
+    $("pre").innerHTML = po;
+    $("oilNote").textContent = o.k > 0 ? "+" + o.k + " kcal" : "Sin extra";
+    var oo = "";
+    for (var k = 0; k < OILS.length; k++) {
+      var xo = OILS[k];
+      oo += '<button type="button" class="obtn' + (st.oil === k ? " on" : "") + '" data-oil="' + k + '"><span>' + xo.l + "</span><small>" + xo.s + "</small></button>";
+    }
+    $("ogrid").innerHTML = oo;
+    $("rk").textContent = fmtK(r.k);
+    $("rref").textContent = "Base: " + fmtG(v.k) + " kcal / " + m.per + " " + m.u;
+    $("rp").textContent = fmtG(r.p) + " g";
+    $("rc").textContent = fmtG(r.c) + " g";
+    $("rf").textContent = fmtG(r.fat) + " g";
+    var ml = "";
+    for (var n = 0; n < MEALS.length; n++) {
+      ml += '<button type="button" class="mlbtn' + (st.meal === n ? " on" : "") + '" data-meal="' + n + '">' + MEALS[n] + "</button>";
+    }
+    $("mrow").innerHTML = ml;
+    $("addBtn").disabled = st.qty <= 0;
+  }
+
+  function renderLog() {
+    var items = getToday();
+    $("lcnt").textContent = items.length + (items.length === 1 ? " ítem" : " ítems");
+    if (!items.length) {
+      $("lgroups").innerHTML = '<div class="empty">Todavía no has sumado comidas hoy.</div>';
+      return;
+    }
+    var html = "";
+    for (var mi = 0; mi < MEALS.length; mi++) {
+      var grp = [];
+      var mk = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].meal === mi) {
+          grp.push(items[i]);
+          mk += items[i].k;
+        }
+      }
+      if (!grp.length) continue;
+      html += '<div><div class="mgtit"><span>' + MEALS[mi] + "</span><span>" + fmtK(mk) + " kcal</span></div>";
+      for (var j = 0; j < grp.length; j++) {
+        var x = grp[j];
+        html += '<div class="li"><div class="lim"><div class="lin">' + esc(x.name) + " · " + esc(x.qty) + (x.oil ? " + " + esc(x.oil) : "") + '</div><div class="lsub">' + fmtK(x.k) + " kcal · P " + fmtG(x.p) + "g · C " + fmtG(x.c) + "g · G " + fmtG(x.f) + 'g</div></div><button type="button" class="del" data-del="' + esc(x.id) + '" aria-label="Eliminar">&times;</button></div>';
+      }
+      html += "</div>";
+    }
+    $("lgroups").innerHTML = html;
+  }
+
+  function renderAll() {
+    renderSummary();
+    renderFilters();
+    renderGrid();
+    renderCalc();
+    renderLog();
+  }
+
+  $("filters").onclick = function (e) {
+    var b = e.target.closest("[data-cat]");
+    if (!b) return;
+    st.cat = b.getAttribute("data-cat");
+    renderFilters();
+    renderGrid();
+  };
+  $("grid").onclick = function (e) {
+    var b = e.target.closest("[data-fid]");
+    if (!b) return;
+    var f = getFood(b.getAttribute("data-fid"));
+    st.fid = f.id;
+    st.mid = f.m[0].id;
+    st.qty = f.m[0].d;
+    st.oil = 0;
+    renderGrid();
+    renderCalc();
+  };
+  $("modes").onclick = function (e) {
+    var b = e.target.closest("[data-mid]");
+    if (!b) return;
+    var f = getFood(st.fid);
+    var m = getMode(f, b.getAttribute("data-mid"));
+    st.mid = m.id;
+    st.qty = m.d;
+    renderCalc();
+  };
+  $("pre").onclick = function (e) {
+    var b = e.target.closest("[data-q]");
+    if (!b) return;
+    st.qty = parseFloat(b.getAttribute("data-q"));
+    renderCalc();
+  };
+  $("ogrid").onclick = function (e) {
+    var b = e.target.closest("[data-oil]");
+    if (!b) return;
+    st.oil = Number(b.getAttribute("data-oil"));
+    renderCalc();
+  };
+  $("mrow").onclick = function (e) {
+    var b = e.target.closest("[data-meal]");
+    if (!b) return;
+    st.meal = Number(b.getAttribute("data-meal"));
+    renderCalc();
+  };
+  $("qMinus").onclick = function () {
+    var m = calcNow().m;
+    st.qty = Math.max(0, Math.round((st.qty - m.st) * 100) / 100);
+    $("qin").value = String(st.qty).replace(".", ",");
+    renderCalc();
+  };
+  $("qPlus").onclick = function () {
+    var m = calcNow().m;
+    st.qty = Math.round((st.qty + m.st) * 100) / 100;
+    $("qin").value = String(st.qty).replace(".", ",");
+    renderCalc();
+  };
+  $("qin").oninput = function (e) {
+    st.qty = pNum(e.target.value);
+    renderCalc();
+  };
+  $("qin").onblur = function (e) {
+    e.target.value = String(st.qty).replace(".", ",");
+  };
+
+  $("addBtn").onclick = function () {
+    var r = calcNow();
+    if (st.qty <= 0) return;
+    var key = todayKey();
+    if (!Array.isArray(db.logs[key])) db.logs[key] = [];
+    var extra = (r.m.id !== "und" && r.m.id !== "g" && r.m.id !== "ml") ? " (" + r.m.l.split(" ")[0].toLowerCase() + ")" : "";
+    var qLbl = String(st.qty).replace(".", ",") + " " + r.m.u + extra;
+    db.logs[key].push({
+      id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      meal: st.meal,
+      name: r.f.e + " " + r.f.n,
+      qty: qLbl,
+      oil: r.o.k > 0 ? r.o.l : "",
+      k: r.k,
+      p: r.p,
+      c: r.c,
+      f: r.fat
+    });
+    save();
+    renderSummary();
+    renderLog();
+    toast("Agregado a " + MEALS[st.meal]);
+  };
+
+  $("lgroups").onclick = function (e) {
+    var b = e.target.closest("[data-del]");
+    if (!b) return;
+    var delId = b.getAttribute("data-del");
+    var key = todayKey();
+    var arr = getToday();
+    db.logs[key] = arr.filter(function (x) { return x.id !== delId; });
+    save();
+    renderSummary();
+    renderLog();
+    toast("Ítem eliminado");
+  };
+
+  $("copyBtn").onclick = function () {
+    var items = getToday();
+    if (!items.length) { toast("No hay nada para copiar"); return; }
+    var tk = 0, tp = 0, tc = 0, tf = 0;
+    for (var i = 0; i < items.length; i++) {
+      tk += items[i].k; tp += items[i].p; tc += items[i].c; tf += items[i].f;
+    }
+    var txt = "Macros (" + todayKey() + "): " + fmtK(tk) + "/" + fmtK(db.goals.kcal) + " kcal | P " + fmtG(tp) + "g | C " + fmtG(tc) + "g | G " + fmtG(tf) + "g\n";
+    for (var mi = 0; mi < MEALS.length; mi++) {
+      var g = items.filter(function (x) { return x.meal === mi; });
+      if (g.length) {
+        txt += "\n" + MEALS[mi] + ":\n";
+        for (var j = 0; j < g.length; j++) {
+          var x = g[j];
+          txt += "- " + x.name + " (" + x.qty + (x.oil ? " + " + x.oil : "") + "): " + fmtK(x.k) + " kcal\n";
+        }
+      }
+    }
+    function fb() {
+      var a = document.createElement("textarea");
+      a.value = txt;
+      document.body.appendChild(a);
+      a.select();
+      try { document.execCommand("copy"); toast("Resumen copiado"); } catch (err) { toast("No se pudo copiar"); }
+      a.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast("Resumen copiado"); }).catch(fb);
+    } else {
+      fb();
+    }
+  };
+
+  $("clearBtn").onclick = function () {
+    if (!getToday().length) { toast("El día ya está vacío"); return; }
+    if (!st.clr) {
+      st.clr = true;
+      $("clearBtn").textContent = "¿Seguro? Toca otra vez";
+      $("clearBtn").classList.add("confirm");
+      clearTimeout(st.clrT);
+      st.clrT = setTimeout(function () {
+        st.clr = false;
+        $("clearBtn").textContent = "Limpiar día";
+        $("clearBtn").classList.remove("confirm");
+      }, 3500);
+      return;
+    }
+    db.logs[todayKey()] = [];
+    st.clr = false;
+    clearTimeout(st.clrT);
+    $("clearBtn").textContent = "Limpiar día";
+    $("clearBtn").classList.remove("confirm");
+    save();
+    renderSummary();
+    renderLog();
+    toast("Día limpio");
+  };
+
+  function loadCfgFood() {
+    var parts = $("cfgSel").value.split(":");
+    var f = getFood(parts[0]);
+    var m = getMode(f, parts[1]);
+    var v = getVals(f, m);
+    $("lblK").textContent = "kcal / " + m.per + " " + m.u;
+    $("cfk").value = v.k;
+    $("cfp").value = v.p;
+    $("cfc").value = v.c;
+    $("cff").value = v.f;
+  }
+
+  function openCfg() {
+    $("cfgK").value = db.goals.kcal;
+    $("cfgP").value = db.goals.p;
+    var opts = "";
+    for (var i = 0; i < FOODS.length; i++) {
+      var f = FOODS[i];
+      for (var j = 0; j < f.m.length; j++) {
+        var m = f.m[j];
+        opts += '<option value="' + f.id + ":" + m.id + '">' + f.n + " — " + m.l + " (" + m.per + " " + m.u + ")</option>";
+      }
+    }
+    $("cfgSel").innerHTML = opts;
+    $("cfgSel").value = st.fid + ":" + st.mid;
+    loadCfgFood();
+    $("mbd").classList.add("open");
+  }
+
+  function closeCfg() { $("mbd").classList.remove("open"); }
+  $("openCfg").onclick = openCfg;
+  $("closeCfg").onclick = closeCfg;
+  $("cfgCan").onclick = closeCfg;
+  $("mbd").onclick = function (e) { if (e.target === $("mbd")) closeCfg(); };
+  $("cfgSel").onchange = loadCfgFood;
+  $("cfgRst").onclick = function () {
+    delete db.ov[$("cfgSel").value];
+    save();
+    loadCfgFood();
+    renderCalc();
+    toast("Alimento restablecido");
+  };
+  $("cfgSave").onclick = function () {
+    var gk = Math.round(pNum($("cfgK").value));
+    var gp = Math.round(pNum($("cfgP").value));
+    if (gk > 0) db.goals.kcal = gk;
+    if (gp > 0) db.goals.p = gp;
+    db.ov[$("cfgSel").value] = {
+      k: pNum($("cfk").value),
+      p: pNum($("cfp").value),
+      c: pNum($("cfc").value),
+      f: pNum($("cff").value)
+    };
+    save();
+    renderSummary();
+    renderCalc();
+    closeCfg();
+    toast("Cambios guardados");
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
