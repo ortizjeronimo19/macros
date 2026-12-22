@@ -1,933 +1,273 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f1014" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Macros Rápidos</title>
-  <!-- Favicon SVG en data URI para pantalla de inicio -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181a20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2334d399' stroke-width='5' stroke-dasharray='88 32' stroke-linecap='round' transform='rotate(-90 32 32)'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='18' fill='%23f3f4f6'%3EM%3C/text%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #0f1014;
-      --card: #181a20;
-      --control: #22252d;
-      --control-hover: #2a2e38;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --dim: #6b7280;
-
-      /* Acentos claros */
-      --emerald: #34d399;
-      --emerald-bg: rgba(52, 211, 153, 0.13);
-      --emerald-border: rgba(52, 211, 153, 0.38);
-
-      --sky: #38bdf8;
-      --sky-bg: rgba(56, 189, 248, 0.12);
-
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.12);
-
-      --coral: #fb7185;
-      --coral-bg: rgba(251, 113, 133, 0.12);
-
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      line-height: 1.35;
-      font-variant-numeric: tabular-nums;
-    }
-
-    body {
-      display: flex;
-      justify-content: center;
-      padding: 14px 12px 32px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* 1. Encabezado */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 2px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: var(--emerald);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
-      flex-shrink: 0;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-
-    .brand p {
-      margin: 1px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.96);
-      background: var(--control);
-    }
-
-    /* Tarjetas */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-    }
-
-    /* Resumen diario */
-    .summary-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .summary-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .summary-kcal {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .summary-kcal strong {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-
-    .summary-kcal span {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .summary-status {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--emerald-bg);
-      color: var(--emerald);
-      white-space: nowrap;
-    }
-
-    .summary-status.over {
-      background: var(--amber-bg);
-      color: var(--amber);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--control);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--emerald);
-      transition: width 0.28s ease, background 0.25s ease;
-    }
-
-    .progress-fill.over {
-      background: var(--amber);
-    }
-
-    .summary-macros {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .sum-pill {
-      background: var(--control);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .sum-pill label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--dim);
-      font-weight: 700;
-    }
-
-    .sum-pill span {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .c-emerald { color: var(--emerald); }
-    .c-sky { color: var(--sky); }
-    .c-amber { color: var(--amber); }
-    .c-coral { color: var(--coral); }
-
-    /* 2. Filtros y cuadrícula de alimentos */
-    .filter-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .pill-btn {
-      min-height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0 6px;
-      transition: all 0.16s ease;
-    }
-
-    .pill-btn.active {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-
-    .food-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .food-item {
-      min-height: 58px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 6px 4px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .food-item .emoji {
-      font-size: 20px;
-      line-height: 1.1;
-    }
-
-    .food-item .name {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .food-item:active {
-      transform: scale(0.96);
-    }
-
-    .food-item.active {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: var(--text);
-    }
-
-    /* 3. Calculadora activa */
-    .calc-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .calc-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .calc-title .emoji {
-      font-size: 24px;
-      line-height: 1;
-    }
-
-    .calc-title h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .calc-cat-badge {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--control);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .mode-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      flex: 1 1 auto;
-      min-height: 36px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 8px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--control);
-      color: var(--text);
-    }
-
-    .calc-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin: 0 0 10px;
-      line-height: 1.38;
-    }
-
-    .calc-note:empty {
-      display: none;
-    }
-
-    /* Cantidad + botones - / + */
-    .qty-row {
-      display: grid;
-      grid-template-columns: 52px 1fr 52px;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .step-btn {
-      height: 52px;
-      border-radius: 15px;
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--text);
-      font-size: 22px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: background 0.14s ease, transform 0.1s ease;
-    }
-
-    .step-btn:active {
-      transform: scale(0.95);
-      background: var(--control-hover);
-    }
-
-    .qty-box {
-      height: 52px;
-      border-radius: 15px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 0 12px;
-    }
-
-    .qty-box:focus-within {
-      border-color: var(--emerald);
-    }
-
-    .qty-input {
-      width: 100%;
-      max-width: 110px;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-size: 23px;
-      font-weight: 800;
-      text-align: right;
-      -moz-appearance: textfield;
-    }
-
-    .qty-input::-webkit-outer-spin-button,
-    .qty-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .qty-unit {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      min-width: 34px;
-    }
-
-    .presets-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .chip-btn {
-      flex: 1 1 0;
-      min-width: 48px;
-      min-height: 36px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn.active {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: var(--text);
-    }
-
-    /* Aceite */
-    .sub-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--dim);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .oil-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    .oil-btn {
-      min-height: 44px;
-      padding: 5px 2px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      transition: all 0.15s ease;
-    }
-
-    .oil-btn small {
-      font-size: 9.5px;
-      color: var(--dim);
-      font-weight: 500;
-    }
-
-    .oil-btn.active {
-      background: var(--coral-bg);
-      border-color: rgba(251, 113, 133, 0.45);
-      color: var(--text);
-    }
-
-    .oil-btn.active small {
-      color: var(--coral);
-    }
-
-    /* Resultado en vivo */
-    .result-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .result-kcal-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .result-kcal-main {
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-    }
-
-    .result-kcal-main strong {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--emerald);
-    }
-
-    .result-kcal-main span {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--emerald);
-    }
-
-    .result-ref {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: right;
-    }
-
-    .macro-boxes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .macro-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .macro-box span {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--dim);
-    }
-
-    .macro-box strong {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    /* Selector momento del día */
-    .meal-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .meal-btn {
-      min-height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .meal-btn.active {
-      background: var(--sky-bg);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--text);
-    }
-
-    .primary-btn {
-      width: 100%;
-      min-height: 50px;
-      border: none;
-      border-radius: 15px;
-      background: var(--emerald);
-      color: #07130e;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s ease, opacity 0.18s ease;
-    }
-
-    .primary-btn:active {
-      transform: scale(0.985);
-    }
-
-    .primary-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* 4. Registro de hoy */
-    .log-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .log-head h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .log-head span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--emerald);
-    }
-
-    .log-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .meal-group-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sky);
-      margin: 0 0 5px 2px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .log-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--control);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 5px;
-    }
-
-    .log-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .log-item-main {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .log-item-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .log-item-macros {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .del-btn {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--dim);
-      font-size: 19px;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .del-btn:active, .del-btn:hover {
-      background: var(--coral-bg);
-      color: var(--coral);
-    }
-
-    .log-empty {
-      font-size: 12.5px;
-      color: var(--dim);
-      text-align: center;
-      padding: 14px 8px;
-      background: var(--bg);
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-    }
-
-    .log-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .sec-btn {
-      min-height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--control);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .sec-btn:active {
-      transform: scale(0.98);
-    }
-
-    .sec-btn.confirm {
-      background: var(--coral-bg);
-      border-color: rgba(251, 113, 133, 0.5);
-      color: var(--coral);
-    }
-
-    /* 5. Modal Calibración y Metas */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 9, 12, 0.8);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-      padding: 12px;
-    }
-
-    @media (min-height: 720px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .modal-box {
-      background: var(--control);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-box h3 {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .field input, .field select {
-      height: 42px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      padding: 0 10px;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-      width: 100%;
-    }
-
-    .field input:focus, .field select:focus {
-      border-color: var(--emerald);
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 8px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(18px);
-      background: #262a34;
-      color: var(--text);
-   
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#0f1014"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>Macros Rápidos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181a20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2334d399' stroke-width='5' stroke-dasharray='88 32' stroke-linecap='round' transform='rotate(-90 32 32)'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='18' fill='%23f3f4f6'%3EM%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{--bg:#0f1014;--card:#181a20;--ctrl:#22252d;--ctrl2:#2a2e38;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.15);--tx:#f3f4f6;--mu:#9ca3af;--dm:#6b7280;--em:#34d399;--em-bg:rgba(52,211,153,.13);--em-b:rgba(52,211,153,.4);--sk:#38bdf8;--sk-bg:rgba(56,189,248,.13);--am:#fbbf24;--am-bg:rgba(251,191,36,.13);--co:#fb7185;--co-bg:rgba(251,113,133,.13)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;line-height:1.35;font-variant-numeric:tabular-nums}
+body{display:flex;justify-content:center;padding:14px 12px 34px}
+.app{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.dot{width:11px;height:11px;border-radius:99px;background:var(--em);box-shadow:0 0 12px rgba(52,211,153,.6);flex-shrink:0}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.025em}
+.brand p{margin:1px 0 0;font-size:12px;color:var(--mu);font-weight:500}
+.ibtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--b);background:var(--card);color:var(--tx);font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ibtn:active{transform:scale(.95);background:var(--ctrl)}
+.card{background:var(--card);border:1px solid var(--b);border-radius:22px;padding:14px}
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sum-k strong{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.sum-k span{font-size:13px;color:var(--mu);font-weight:600;margin-left:4px}
+.status{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--em-bg);color:var(--em);white-space:nowrap}
+.status.over{background:var(--am-bg);color:var(--am)}
+.bar{width:100%;height:8px;border-radius:99px;background:var(--ctrl);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:var(--em);transition:width .25s ease}
+.fill.over{background:var(--am)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.spill{background:var(--ctrl);border:1px solid var(--b);border-radius:12px;padding:7px 9px}
+.spill label,.mbox span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dm);font-weight:700}
+.spill span{font-size:13px;font-weight:700}
+.em{color:var(--em)}.sk{color:var(--sk)}.am{color:var(--am)}.co{color:var(--co)}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.fbtn{min-height:36px;border-radius:99px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;padding:0 4px}
+.fbtn.on{background:var(--em-bg);border-color:var(--em-b);color:var(--em)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.fi{min-height:58px;border-radius:15px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer}
+.fi .e{font-size:20px;line-height:1.1}
+.fi .n{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fi.on{background:var(--em-bg);border-color:var(--em-b);color:var(--tx)}
+.fi:active,.step:active,.pbtn:active,.sbtn:active{transform:scale(.96)}
+.chdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ctit{display:flex;align-items:center;gap:8px;min-width:0}
+.ctit .e{font-size:24px;line-height:1}
+.ctit h2{margin:0;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:99px;background:var(--ctrl);color:var(--mu);border:1px solid var(--b)}
+.modes{display:flex;flex-wrap:wrap;gap:5px;background:var(--bg);padding:4px;border-radius:14px;border:1px solid var(--b);margin-bottom:10px}
+.mbtn{flex:1 1 auto;min-height:36px;border:none;border-radius:10px;background:transparent;color:var(--mu);font-size:12px;font-weight:600;padding:4px 8px;cursor:pointer}
+.mbtn.on{background:var(--ctrl);color:var(--tx)}
+.note{font-size:11.5px;color:var(--mu);background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:10px;padding:7px 10px;margin:0 0 10px}
+.note:empty{display:none}
+.qrow{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-bottom:8px}
+.step{height:52px;border-radius:15px;border:1px solid var(--b);background:var(--ctrl);color:var(--tx);font-size:22px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qbox{height:52px;border-radius:15px;border:1px solid var(--b2);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.qbox:focus-within{border-color:var(--em)}
+.qin{width:100%;max-width:110px;background:transparent;border:none;outline:none;color:var(--tx);font-size:23px;font-weight:800;text-align:right}
+.qun{font-size:13px;font-weight:600;color:var(--mu);min-width:34px}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{flex:1 1 0;min-width:48px;min-height:36px;border-radius:11px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--em-bg);border-color:var(--em-b);color:var(--tx)}
+.slbl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--dm);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.ogrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}
+.obtn{min-height:44px;padding:4px 2px;border-radius:11px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:10.5px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.obtn small{font-size:9.5px;color:var(--dm)}
+.obtn.on{background:var(--co-bg);border-color:rgba(251,113,133,.45);color:var(--tx)}
+.obtn.on small{color:var(--co)}
+.res{background:var(--bg);border:1px solid var(--b);border-radius:16px;padding:12px;margin-bottom:12px}
+.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rmain strong{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--em)}
+.rmain span{font-size:14px;font-weight:700;color:var(--em);margin-left:3px}
+.rref{font-size:11.5px;color:var(--mu);text-align:right}
+.mbox{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:8px 9px}
+.mbox strong{font-size:15px;font-weight:800}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.mlbtn{min-height:36px;border-radius:10px;border:1px solid var(--b);background:var(--ctrl);color:var(--mu);font-size:11.5px;font-weight:600;cursor:pointer}
+.mlbtn.on{background:var(--sk-bg);border-color:rgba(56,189,248,.45);color:var(--tx)}
+.pbtn{width:100%;min-height:50px;border:none;border-radius:15px;background:var(--em);color:#07130e;font-size:15px;font-weight:800;cursor:pointer}
+.pbtn:disabled{opacity:.45;cursor:not-allowed}
+.lhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lhdr h2{margin:0;font-size:15px;font-weight:800}
+.lhdr span{font-size:12px;font-weight:700;color:var(--em)}
+.lgroups{display:flex;flex-direction:column;gap:10px}
+.mgtit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sk);margin:0 0 5px 2px;display:flex;justify-content:space-between}
+.li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ctrl);border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-bottom:5px}
+.li:last-child{margin-bottom:0}
+.lim{min-width:0}
+.lin{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsub{font-size:11px;color:var(--mu)}
+.del{width:34px;height:34px;border:none;border-radius:10px;background:transparent;color:var(--dm);font-size:19px;cursor:pointer;flex-shrink:0}
+.del:active{background:var(--co-bg);color:var(--co)}
+.empty{font-size:12.5px;color:var(--dm);text-align:center;padding:14px 8px;background:var(--bg);border-radius:12px;border:1px dashed var(--b)}
+.lact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--b)}
+.sbtn{min-height:40px;border-radius:12px;border:1px solid var(--b);background:var(--ctrl);color:var(--tx);font-size:12.5px;font-weight:600;cursor:pointer}
+.sbtn.confirm{background:var(--co-bg);border-color:rgba(251,113,133,.5);color:var(--co)}
+.mbd{position:fixed;inset:0;background:rgba(8,9,12,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.mbd.open{display:flex}
+.modal{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--b2);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mhdr{display:flex;align-items:center;justify-content:space-between}
+.mhdr h2{margin:0;font-size:17px;font-weight:800}
+.mbox2{background:var(--ctrl);border:1px solid var(--b);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.mbox2 h3{margin:0;font-size:13px;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;font-weight:600;color:var(--mu)}
+.fld input,.fld select{height:42px;border-radius:11px;border:1px solid var(--b2);background:var(--bg);color:var(--tx);padding:0 10px;font-size:14px;font-weight:600;outline:none;width:100%}
+.fld input:focus,.fld select:focus{border-color:var(--em)}
+.mact{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(18px);background:#262a34;color:var(--tx);border:1px solid var(--b2);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .22s ease;z-index:80;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand"><div class="dot"></div><div><h1>Macros Rápidos</h1><p>14 alimentos · Calibrado a casa</p></div></div>
+    <button class="ibtn" id="openCfg" aria-label="Configuración">⚙️</button>
+  </header>
+
+  <section class="card sum">
+    <div class="sum-top">
+      <div class="sum-k"><strong id="sumKcal">0</strong><span id="sumGoal">/ 1.800 kcal</span></div>
+      <div class="status" id="sumStatus">Te quedan 1.800 kcal</div>
+    </div>
+    <div class="bar"><div class="fill" id="sumBar"></div></div>
+    <div class="g3">
+      <div class="spill"><label>Proteína</label><span class="sk" id="sumP">0 / 115 g</span></div>
+      <div class="spill"><label>Carbos</label><span class="am" id="sumC">0 g</span></div>
+      <div class="spill"><label>Grasa</label><span class="co" id="sumF">0 g</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="card">
+    <div class="chdr">
+      <div class="ctit"><span class="e" id="ce">🥔</span><h2 id="cn">Papa</h2></div>
+      <span class="badge" id="cc">Básicos</span>
+    </div>
+    <div class="modes" id="modes"></div>
+    <p class="note" id="note"></p>
+    <div class="qrow">
+      <button class="step" id="qMinus">−</button>
+      <div class="qbox"><input class="qin" id="qin" type="text" inputmode="decimal" value="200"/><span class="qun" id="qun">g</span></div>
+      <button class="step" id="qPlus">+</button>
+    </div>
+    <div class="pre" id="pre"></div>
+    <div class="slbl"><span>Aceite / grasa al cocinar</span><span id="oilNote">Sin extra</span></div>
+    <div class="ogrid" id="ogrid"></div>
+    <div class="res">
+      <div class="rtop">
+        <div class="rmain"><strong id="rk">0</strong><span>kcal</span></div>
+        <div class="rref" id="rref"></div>
+      </div>
+      <div class="g3">
+        <div class="mbox"><span>Proteína</span><strong class="sk" id="rp">0 g</strong></div>
+        <div class="mbox"><span>Carbos</span><strong class="am" id="rc">0 g</strong></div>
+        <div class="mbox"><span>Grasa</span><strong class="co" id="rf">0 g</strong></div>
+      </div>
+    </div>
+    <div class="mrow" id="mrow"></div>
+    <button class="pbtn" id="addBtn">+ Agregar a hoy</button>
+  </section>
+
+  <section class="card">
+    <div class="lhdr"><h2>Registro de hoy</h2><span id="lcnt">0 ítems</span></div>
+    <div class="lgroups" id="lgroups"></div>
+    <div class="lact">
+      <button class="sbtn" id="copyBtn">Copiar resumen</button>
+      <button class="sbtn" id="clearBtn">Limpiar día</button>
+    </div>
+  </section>
+</div>
+
+<div class="mbd" id="mbd">
+  <div class="modal">
+    <div class="mhdr"><h2>Metas y calibración</h2><button class="ibtn" id="closeCfg">✕</button></div>
+    <div class="mbox2">
+      <h3>Meta diaria</h3>
+      <div class="g2">
+        <div class="fld"><label>Calorías (kcal)</label><input id="cfgK" type="number" inputmode="numeric"/></div>
+        <div class="fld"><label>Proteína (g)</label><input id="cfgP" type="number" inputmode="numeric"/></div>
+      </div>
+    </div>
+    <div class="mbox2">
+      <h3>Calibrar alimento</h3>
+      <div class="fld"><label>Alimento y modo</label><select id="cfgSel"></select></div>
+      <div class="g2">
+        <div class="fld"><label id="lblK">kcal</label><input id="cfk" type="text" inputmode="decimal"/></div>
+        <div class="fld"><label>Proteína (g)</label><input id="cfp" type="text" inputmode="decimal"/></div>
+        <div class="fld"><label>Carbos (g)</label><input id="cfc" type="text" inputmode="decimal"/></div>
+        <div class="fld"><label>Grasa (g)</label><input id="cff" type="text" inputmode="decimal"/></div>
+      </div>
+      <button class="sbtn" id="cfgRst">Restablecer este alimento</button>
+    </div>
+    <div class="mact">
+      <button class="sbtn" id="cfgCan">Cancelar</button>
+      <button class="pbtn" id="cfgSave">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="macros_rapidos_v2";
+const CATS=[{id:"todos",l:"Todos"},{id:"basicos",l:"Básicos"},{id:"proteinas",l:"Proteínas"},{id:"acomp",l:"Acompañ."}];
+const CAT_NAME={basicos:"Básicos",proteinas:"Proteínas",acomp:"Acompañ."};
+const MEALS=["Desayuno","Almuerzo","Snack","Cena"];
+const OILS=[
+  {id:"0",l:"Nada",s:"+0",k:0,f:0},
+  {id:"sp",l:"Spray",s:"+15",k:15,f:1.7},
+  {id:"hc",l:"½ cdita",s:"+22",k:22,f:2.5},
+  {id:"1c",l:"1 cdita",s:"+45",k:45,f:5},
+  {id:"1g",l:"1 cda",s:"+110",k:110,f:12.2}
+];
+const FOODS=[
+  {id:"papa",n:"Papa",e:"🥔",c:"basicos",m:[
+    {id:"cruda",l:"Cruda pelada",u:"g",st:25,d:200,per:100,pr:[100,150,250,424],note:"Pélala y lávala antes de pesar. Si la haces en air fryer o hervida sin aceite, las calorías no cambian.",k:77,p:2,c:17.5,f:.1},
+    {id:"cocida",l:"Cocida / hervida",u:"g",st:25,d:200,per:100,pr:[100,150,200,300],note:"Ya hervida sin cáscara y sin aceite.",k:86,p:1.9,c:20,f:.1}
+  ]},
+  {id:"arroz",n:"Arroz",e:"🍚",c:"basicos",m:[
+    {id:"cocido",l:"Cocido",u:"g",st:25,d:200,per:100,pr:[100,150,200,250],note:"Arroz blanco ya cocido.",k:130,p:2.7,c:28,f:.3},
+    {id:"crudo",l:"Crudo",u:"g",st:10,d:70,per:100,pr:[50,70,80,100],note:"Pesado en seco antes de cocinar.",k:360,p:7,c:79,f:.6}
+  ]},
+  {id:"huevo",n:"Huevo",e:"🥚",c:"basicos",m:[
+    {id:"und",l:"Unidades",u:"und",st:1,d:3,per:1,pr:[1,2,3,4],note:"Huevo entero mediano (~50 g sin cáscara).",k:72,p:6.3,c:.4,f:4.8},
+    {id:"g",l:"Gramos",u:"g",st:10,d:150,per:100,pr:[50,100,150,200],note:"Huevo entero batido o pesado sin cáscara.",k:143,p:12.6,c:.7,f:9.5}
+  ]},
+  {id:"avena",n:"Avena",e:"🥣",c:"basicos",m:[
+    {id:"g",l:"Gramos",u:"g",st:5,d:40,per:100,pr:[30,40,50,60],note:"Hojuelas crudas en seco.",k:375,p:13,c:66,f:6.5},
+    {id:"cda",l:"Cucharadas",u:"cda",st:1,d:4,per:1,pr:[2,3,4,5],note:"1 cucharada sopera rasa ≈ 10 g.",k:38,p:1.3,c:6.6,f:.7}
+  ]},
+  {id:"pollo",n:"Pollo",e:"🍗",c:"proteinas",m:[
+    {id:"crudo",l:"Pechuga cruda",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Sin piel ni hueso.",k:120,p:22.5,c:0,f:2.6},
+    {id:"cocido",l:"Cocido",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Pechuga ya cocida sin aceite añadido.",k:165,p:31,c:0,f:3.6}
+  ]},
+  {id:"cerdo",n:"Cerdo",e:"🥩",c:"proteinas",m:[
+    {id:"crudo",l:"Lomo crudo",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Corte magro (lomo o centro de pierna).",k:143,p:21,c:0,f:6},
+    {id:"cocido",l:"Cocido",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Magro ya cocido sin aceite.",k:195,p:29,c:0,f:8}
+  ]},
+  {id:"res",n:"Res",e:"🍖",c:"proteinas",m:[
+    {id:"cruda",l:"Magra cruda",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Corte magro (posta, bola o lomo).",k:145,p:21,c:0,f:6.5},
+    {id:"cocida",l:"Cocida",u:"g",st:25,d:150,per:100,pr:[100,120,150,200],note:"Carne magra ya cocida.",k:200,p:28,c:0,f:9}
+  ]},
+  {id:"queso",n:"Queso",e:"🧀",c:"proteinas",m:[
+    {id:"g",l:"Campesino (g)",u:"g",st:10,d:40,per:100,pr:[30,40,50,60],note:"Queso campesino fresco.",k:260,p:18,c:2.5,f:20},
+    {id:"porc",l:"Porción (30 g)",u:"porc",st:1,d:1,per:1,pr:[1,2,3],note:"1 tajada o porción mediana ≈ 30 g.",k:78,p:5.4,c:.8,f:6}
+  ]},
+  {id:"yogur",n:"Yogur",e:"🥛",c:"proteinas",m:[
+    {id:"griego",l:"Griego (g)",u:"g",st:25,d:150,per:100,pr:[100,150,170,200],note:"Natural sin azúcar añadido.",k:95,p:9,c:4,f:5},
+    {id:"normal",l:"Entero (g)",u:"g",st:25,d:150,per:100,pr:[100,150,200,250],note:"Yogur natural sin dulce.",k:65,p:3.5,c:5,f:3.3}
+  ]},
+  {id:"ensalada",n:"Ensalada",e:"🥗",c:"acomp",m:[
+    {id:"lg",l:"Lechuga (g)",u:"g",st:25,d:120,per:100,pr:[80,100,150,200],note:"Lechuga, cebolla y zanahoria (sin aderezo).",k:24,p:1.2,c:4.8,f:.2},
+    {id:"lp",l:"Lechuga (plato)",u:"plato",st:.5,d:1,per:1,pr:[.5,1,1.5,2],note:"1 plato ≈ 150 g de lechuga, cebolla y zanahoria.",k:36,p:1.8,c:7.2,f:.3},
+    {id:"rg",l:"Repollo (g)",u:"g",st:25,d:120,per:100,pr:[80,100,150,200],note:"Repollo, tomate, zanahoria y cebolla (sin aderezo).",k:26,p:1.3,c:5.6,f:.2},
+    {id:"rp",l:"Repollo (plato)",u:"plato",st:.5,d:1,per:1,pr:[.5,1,1.5,2],note:"1 plato ≈ 150 g de repollo, tomate, zanahoria y cebolla.",k:39,p:2,c:8.4,f:.3}
+  ]},
+  {id:"granos",n:"Granos",e:"🫘",c:"acomp",m:[
+    {id:"coc",l:"Cocidos",u:"g",st:25,d:150,per:100,pr:[100,150,200,250],note:"Lentejas o frijoles ya cocidos.",k:120,p:8.5,c:21,f:.5},
+    {id:"cru",l:"Crudos",u:"g",st:10,d:50,per:100,pr:[40,50,60,80],note:"En seco antes de remojar o cocinar.",k:340,p:23,c:60,f:1.2}
+  ]},
+  {id:"leche",n:"Leche",e:"🥤",c:"acomp",m:[
+    {id:"ml",l:"Semidesc. (ml)",u:"ml",st:50,d:200,per:100,pr:[100,150,200,250],note:"Leche s
